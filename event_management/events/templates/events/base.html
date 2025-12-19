@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Event Management System{% endblock %}</title>
+
+    <!-- Tailwind CSS CDN - এটা দিয়ে সব স্টাইল তৎক্ষণাৎ চলে আসবে! -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- অপশনাল: কাস্টম কালার -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',  // blue-600
+                        dark: '#1e40af',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-primary text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="{% url 'dashboard' %}" class="text-2xl font-bold hover:text-gray-200">
+                    Event Management System
+                </a>
+                <div class="flex space-x-8 text-lg">
+                    <a href="{% url 'dashboard' %}" class="hover:bg-dark px-4 py-2 rounded-md transition">Dashboard</a>
+                    <a href="{% url 'event_list' %}" class="hover:bg-dark px-4 py-2 rounded-md transition">All Events</a>
+                    <a href="{% url 'event_create' %}" class="hover:bg-dark px-4 py-2 rounded-md transition">Create Event</a>
+                    <a href="/admin/" class="hover:bg-dark px-4 py-2 rounded-md transition">Admin</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <h1 class="text-3xl font-bold text-primary mb-8">{% block page_title %}{% endblock %}</h1>
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-6">
+        <p class="text-lg">&copy;Tawsif </p>
+    </footer>
+
+</body>
+</html>

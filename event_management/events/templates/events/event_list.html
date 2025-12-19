@@ -1,0 +1,78 @@
+{% extends "events/base.html" %}
+
+{% block page_title %}All Events{% endblock %}
+
+{% block content %}
+    <div class="max-w-7xl mx-auto">
+        <div class="flex justify-between items-center mb-10">
+            <h1 class="text-5xl font-extrabold text-primary">All Events</h1>
+            <a href="{% url 'event_create' %}"
+               class="bg-green-600 hover:bg-green-700 text-white font-bold text-xl py-4 px-8 rounded-xl shadow-xl transition transform hover:scale-105">
+                ➕ Create New Event
+            </a>
+        </div>
+
+        <!-- Search Form -->
+        <div class="mb-12">
+            <form method="GET" action="{% url 'event_list' %}" class="flex gap-4 max-w-2xl">
+                <input type="text"
+                       name="search"
+                       value="{{ request.GET.search }}"
+                       placeholder="Search by name or location..."
+                       class="flex-grow px-6 py-4 text-lg border border-gray-300 rounded-xl focus:outline-none focus:ring-4 focus:ring-indigo-300 focus:border-primary transition shadow-md">
+                <button type="submit"
+                        class="bg-primary hover:bg-indigo-700 text-white font-bold text-lg py-4 px-10 rounded-xl shadow-xl transition transform hover:scale-105">
+                    🔍 Search
+                </button>
+            </form>
+        </div>
+
+        <!-- Events Grid (Cards instead of Table - Much Better!) -->
+        {% if events %}
+            <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                {% for event in events %}
+                    <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-2">
+                        <div class="bg-gradient-to-r from-primary to-indigo-700 p-6 text-white">
+                            <h3 class="text-2xl font-bold">{{ event.name }}</h3>
+                            <p class="text-indigo-100 mt-2">{{ event.category.name }}</p>
+                        </div>
+                        <div class="p-8">
+                            <div class="space-y-3 text-gray-700">
+                                <p><strong>Date:</strong> {{ event.date|date:"F d, Y" }}</p>
+                                <p><strong>Time:</strong> {{ event.time }}</p>
+                                <p><strong>Location:</strong> {{ event.location }}</p>
+                                <p class="text-sm text-gray-500 mt-4">
+                                    <strong>{{ event.participants.count }}</strong>
+                                    {% if event.participants.count == 1 %} participant {% else %} participants {% endif %}
+                                    registered
+                                </p>
+                            </div>
+
+                            <div class="mt-8 flex justify-between">
+                                <a href="{% url 'event_detail' event.id %}"
+                                   class="text-primary font-bold hover:underline">View Details →</a>
+                                <div class="space-x-4">
+                                    <a href="{% url 'event_update' event.id %}"
+                                       class="text-yellow-600 font-bold hover:underline">Edit</a>
+                                    <a href="{% url 'event_delete' event.id %}"
+                                       class="text-red-600 font-bold hover:underline">Delete</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center py-20">
+                <p class="text-3xl text-gray-500 font-medium">No events found.</p>
+                <p class="text-xl text-gray-400 mt-4">
+                    {% if request.GET.search %}
+                        No results for "{{ request.GET.search }}". Try a different search.
+                    {% else %}
+                        Start by creating your first event!
+                    {% endif %}
+                </p>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "events/base.html" %}
+
+{% block page_title %}Confirm Delete Event{% endblock %}
+
+{% block content %}
+    <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-2xl p-10 mt-10">
+        <h1 class="text-4xl font-bold text-red-600 text-center mb-8">
+            Confirm Delete Event
+        </h1>
+
+        <div class="text-center mb-10">
+            <p class="text-xl text-gray-700 mb-4">
+                Are you <span class="font-bold text-red-600">absolutely sure</span> you want to delete the event?
+            </p>
+            <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg inline-block">
+                <p class="text-2xl font-bold text-red-800">{{ event.name }}</p>
+                <p class="text-gray-600 mt-2">
+                    {{ event.date }} at {{ event.time }} | {{ event.location }}
+                </p>
+                <p class="text-gray-600">
+                    Category: {{ event.category.name }}
+                </p>
+                <p class="text-sm text-gray-500 mt-4">
+                    {{ event.participants.count }} participants registered
+                </p>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <p class="text-lg text-gray-700 mb-8">
+                This action <span class="font-bold text-red-600">cannot be undone</span>.
+            </p>
+
+            <form method="POST" class="inline">
+                {% csrf_token %}
+                <button type="submit"
+                        class="bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-8 rounded-lg shadow-lg transition transform hover:scale-105 mr-6">
+                    🗑️ Yes, Delete Permanently
+                </button>
+            </form>
+
+            <a href="{% url 'event_list' %}"
+               class="inline-block bg-gray-500 hover:bg-gray-600 text-white font-bold py-4 px-8 rounded-lg shadow-lg transition transform hover:scale-105">
+                ❌ Cancel
+            </a>
+        </div>
+    </div>
+{% endblock %}
